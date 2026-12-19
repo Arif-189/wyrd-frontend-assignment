@@ -171,6 +171,61 @@ function renderAttentionItems(items, today) {
     .join("");
 }
 
+// Calculate and display production breakdown
+function renderProductionBreakdown(items) {
+
+  // Count items in each production status
+  const counts = {
+    todo: items.filter(item => item.status === "todo").length,
+    inProgress: items.filter(item => item.status === "in_progress").length,
+    review: items.filter(item => item.status === "client_review").length,
+    blocked: items.filter(item => item.status === "blocked").length,
+    done: items.filter(item => item.status === "done").length
+  };
+
+  const total = items.length;
+
+  // Display total work items
+  document.getElementById("production-total").textContent =
+    `${total} work items`;
+
+  // Display individual status counts
+  document.getElementById("todo-count").textContent = counts.todo;
+  document.getElementById("in-progress-count").textContent = counts.inProgress;
+  document.getElementById("review-count").textContent = counts.review;
+  document.getElementById("blocked-count").textContent = counts.blocked;
+  document.getElementById("done-count").textContent = counts.done;
+
+  // Calculate percentage for each status
+  const getPercentage = count =>
+    total === 0 ? 0 : (count / total) * 100;
+
+  // Update the horizontal production breakdown bar
+  document.getElementById("bar-todo").style.width =
+    `${getPercentage(counts.todo)}%`;
+
+  document.getElementById("bar-progress").style.width =
+    `${getPercentage(counts.inProgress)}%`;
+
+  document.getElementById("bar-review").style.width =
+    `${getPercentage(counts.review)}%`;
+
+  document.getElementById("bar-blocked").style.width =
+    `${getPercentage(counts.blocked)}%`;
+
+  document.getElementById("bar-done").style.width =
+    `${getPercentage(counts.done)}%`;
+
+  // Calculate overall completion percentage
+  const completion = getPercentage(counts.done);
+
+  document.getElementById("completion-percentage").textContent =
+    `${completion.toFixed(1)}%`;
+
+  document.getElementById("completion-bar").style.width =
+    `${completion}%`;
+}
+
 async function main() {
   const res = await fetch("data/work-items.json");
   const { today, items } = await res.json();
@@ -185,6 +240,8 @@ document.getElementById("completed-count").textContent = stats.completed;
 
 // Display work requiring immediate attention
 renderAttentionItems(items, today);
+// Display production breakdown
+renderProductionBreakdown(items);
 
   const clients = [...new Set(items.map((i) => i.client))];
   document.getElementById("subtitle").textContent = `${items.length} items across ${clients.length} clients`;
