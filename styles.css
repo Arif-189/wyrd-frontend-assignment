@@ -85,9 +85,7 @@ h1 {
   margin-bottom: 18px;
 }
 
-/* =====================================
-   DASHBOARD SUMMARY CARDS
-===================================== */
+/*DASHBOARD SUMMARY CARDS*/
 
 .summary-grid {
   display: grid;
@@ -140,9 +138,7 @@ h1 {
   color: #43815c;
 }
 
-/* =====================================
-   RESPONSIVE SUMMARY CARDS
-===================================== */
+/*RESPONSIVE SUMMARY CARDS*/
 
 /* Tablets */
 
@@ -254,3 +250,114 @@ h1 {
   text-align: right;
 }
 .due.is-overdue { color: var(--overdue); }
+
+/*NEEDS ATTENTION SECTION*/
+
+.dashboard-section {
+  margin: 32px 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+#attention-count {
+  color: var(--muted, #777064);
+  font-size: 13px;
+}
+
+/* Individual attention items */
+
+.attention-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-bottom: none;
+  background: var(--sidebar);
+}
+
+.attention-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.attention-item:last-child {
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0 0 8px 8px;
+}
+
+.attention-main {
+  min-width: 0;
+}
+
+.attention-main h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.attention-main p {
+  margin: 0;
+  color: var(--muted, #777064);
+  font-size: 12px;
+}
+
+/* Status, priority and due date */
+
+.attention-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.attention-due {
+  color: var(--ink);
+}
+
+.attention-due.is-overdue {
+  color: #b34d36;
+  font-weight: 600;
+}
+
+/* Empty state */
+
+.empty-message {
+  padding: 22px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--muted, #777064);
+  background: var(--sidebar);
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+
+  .attention-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .attention-meta {
+    justify-content: flex-start;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+}
