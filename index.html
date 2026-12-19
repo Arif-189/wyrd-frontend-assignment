@@ -75,6 +75,78 @@
 
     </section>
 
+    <!-- Production Breakdown Section -->
+    <section class="dashboard-section">
+
+      <div class="section-heading">
+        <h2>Production Breakdown</h2>
+        <span id="production-total">0 work items</span>
+      </div>
+
+      <!-- Distribution of work across statuses -->
+      <div class="production-breakdown">
+
+        <div class="production-bar">
+          <div id="bar-todo" class="bar-segment todo-segment"></div>
+          <div id="bar-progress" class="bar-segment progress-segment"></div>
+          <div id="bar-review" class="bar-segment review-segment"></div>
+          <div id="bar-blocked" class="bar-segment blocked-segment"></div>
+          <div id="bar-done" class="bar-segment done-segment"></div>
+        </div>
+
+        <!-- Status counts -->
+        <div class="production-legend">
+
+          <div class="legend-item">
+            <span class="legend-dot todo-dot"></span>
+            <span>To do</span>
+            <strong id="todo-count">0</strong>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot progress-dot"></span>
+            <span>In progress</span>
+            <strong id="in-progress-count">0</strong>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot review-dot"></span>
+            <span>Client review</span>
+            <strong id="review-count">0</strong>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot blocked-dot"></span>
+            <span>Blocked</span>
+            <strong id="blocked-count">0</strong>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot done-dot"></span>
+            <span>Completed</span>
+            <strong id="done-count">0</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Completion percentage -->
+      <div class="completion-section">
+
+        <div class="completion-label">
+          <span>Overall completion</span>
+          <strong id="completion-percentage">0%</strong>
+        </div>
+
+        <div class="completion-track">
+          <div id="completion-bar" class="completion-fill"></div>
+        </div>
+
+      </div>
+
+    </section>
+
     <table class="work-table">
       <thead>
         <tr>
