@@ -85,6 +85,99 @@ h1 {
   margin-bottom: 18px;
 }
 
+/* =====================================
+   DASHBOARD SUMMARY CARDS
+===================================== */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.summary-card {
+  background: var(--sidebar);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 22px;
+  min-width: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.summary-card p {
+  margin: 0 0 14px;
+  color: var(--muted, #777064);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.summary-card h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.summary-card span {
+  color: var(--muted, #777064);
+  font-size: 12px;
+}
+
+/* Individual card accents */
+
+.summary-card:nth-child(2) h2 {
+  color: #b34d36;
+}
+
+.summary-card:nth-child(4) h2 {
+  color: #43815c;
+}
+
+/* =====================================
+   RESPONSIVE SUMMARY CARDS
+===================================== */
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* Mobile phones */
+
+@media (max-width: 600px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .summary-card {
+    padding: 15px;
+  }
+
+  .summary-card h2 {
+    font-size: 26px;
+  }
+
+  .summary-card p {
+    font-size: 12px;
+  }
+
+  .summary-card span {
+    font-size: 11px;
+  }
+}
 /* Table */
 .work-table {
   width: 100%;
