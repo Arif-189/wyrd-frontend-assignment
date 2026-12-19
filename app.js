@@ -37,9 +37,45 @@ function renderRow(item, today) {
     </tr>`;
 }
 
+// Calculate dashboard summary statistics
+function calculateStats(items, today) {
+
+  const total = items.length;
+
+  // Work that is overdue and not completed
+  const overdue = items.filter(item =>
+    item.status !== "done" && item.due < today
+  ).length;
+
+  // Work currently in progress
+  const inProgress = items.filter(item =>
+    item.status === "in_progress"
+  ).length;
+
+  // Work that has been completed
+  const completed = items.filter(item =>
+    item.status === "done"
+  ).length;
+
+  return {
+    total,
+    overdue,
+    inProgress,
+    completed
+  };
+}
+
 async function main() {
   const res = await fetch("data/work-items.json");
   const { today, items } = await res.json();
+
+// Calculate summary statistics
+const stats = calculateStats(items, today);
+// Display statistics in dashboard cards
+document.getElementById("total-count").textContent = stats.total;
+document.getElementById("overdue-count").textContent = stats.overdue;
+document.getElementById("progress-count").textContent = stats.inProgress;
+document.getElementById("completed-count").textContent = stats.completed;
 
   const clients = [...new Set(items.map((i) => i.client))];
   document.getElementById("subtitle").textContent = `${items.length} items across ${clients.length} clients`;
