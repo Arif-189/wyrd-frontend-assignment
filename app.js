@@ -65,6 +65,112 @@ function calculateStats(items, today) {
   };
 }
 
+// Identify work that needs immediate attention
+function getAttentionItems(items, today) {
+
+  const attentionItems = items.filter(item => {
+
+    // Ignore completed work
+    if (item.status === "done") {
+      return false;
+    }
+
+    const overdue = item.due < today;
+    const blocked = item.status === "blocked";
+
+    const highPriority =
+      item.priority === "urgent" ||
+      item.priority === "high";
+
+    return overdue || blocked || highPriority;
+  });
+
+  // Sort items by urgency
+  attentionItems.sort((a, b) => {
+
+    const getScore = item => {
+      let score = 0;
+
+      if (item.due < today) score += 100;
+      if (item.status === "blocked") score += 50;
+      if (item.priority === "urgent") score += 40;
+      if (item.priority === "high") score += 20;
+
+      return score;
+    };
+
+    return getScore(b) - getScore(a);
+  });
+
+  return attentionItems;
+}
+
+// Display attention items on the dashboard
+function renderAttentionItems(items, today) {
+
+  const attentionItems = getAttentionItems(items, today);
+
+  const countElement =
+    document.getElementById("attention-count");
+
+  const listElement =
+    document.getElementById("attention-list");
+
+  countElement.textContent = `${attentionItems.length} items`;
+
+  // Handle empty state
+  if (attentionItems.length === 0) {
+    listElement.innerHTML = `
+      <p class="empty-message">
+        No urgent, blocked or overdue work. Everything looks good!
+      </p>
+    `;
+    return;
+  }
+
+  // Display maximum six attention items
+  listElement.innerHTML = attentionItems
+    .slice(0, 6)
+    .map(item => {
+
+      const overdue = item.due < today;
+
+      return `
+        <article class="attention-item">
+
+          <div class="attention-main">
+
+            <h3>${escapeHtml(item.title)}</h3>
+
+            <p>
+              ${escapeHtml(item.client)}
+              · ${item.owners.map(escapeHtml).join(", ")}
+            </p>
+
+          </div>
+
+          <div class="attention-meta">
+
+            <span class="status">
+              ${escapeHtml(STATUS_LABELS[item.status])}
+            </span>
+
+            <span class="priority ${escapeHtml(item.priority)}">
+              ${escapeHtml(item.priority)}
+            </span>
+
+            <span class="attention-due ${overdue ? "is-overdue" : ""}">
+              ${overdue ? "Overdue" : "Due"}: ${formatDue(item.due)}
+            </span>
+
+          </div>
+
+        </article>
+      `;
+    })
+    .join("");
+}
+
 async function main() {
   const res = await fetch("data/work-items.json");
   const { today, items } = await res.json();
@@ -76,6 +182,9 @@ document.getElementById("total-count").textContent = stats.total;
 document.getElementById("overdue-count").textContent = stats.overdue;
 document.getElementById("progress-count").textContent = stats.inProgress;
 document.getElementById("completed-count").textContent = stats.completed;
+
+// Display work requiring immediate attention
+renderAttentionItems(items, today);
 
   const clients = [...new Set(items.map((i) => i.client))];
   document.getElementById("subtitle").textContent = `${items.length} items across ${clients.length} clients`;
